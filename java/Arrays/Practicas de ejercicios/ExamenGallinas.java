@@ -22,39 +22,75 @@ public class ExamenGallinas {
                 { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
         };
 
-        String[] mosaicos = { " . ", "[#]", "^Y^", "~~~", "(U)", "G", "_0_" };
+        String[] mosaicos = { " . ", "[#]", "^Y^", "~~~", "(U)", " G ", "_0_" };
 
         int filaCampesino = 7;
         int columnaCampesino = 11;
 
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
+
+        for (int i = 0; i < gallinas.length; i ++) {
+            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+        }
         
         for( int i = 0; i < mundo.length; i++ ){
 
             for( int j = 0; j < mundo[i].length; j++ ){
+                if( i == filaCampesino && j == columnaCampesino ){
+                    System.out.print(mosaicos[6]);
+                }else{
+
                 System.out.print(mosaicos[mundo[i][j]]);
+                }
 
             }
             System.out.println();
         }
+        do {
         System.out.println("Pulsa w,a,s,d para mover al campesino, pulsa q para salir");
         char tecla = sc.next().charAt(0);
-        switch(tecla){
+        switch (tecla) {
             case 'w':
-                filaCampesino--;
+                if (mundo[filaCampesino - 1][columnaCampesino] == 0 || 5 == mundo[filaCampesino - 1][columnaCampesino]) {
+                    filaCampesino--;
+                }
                 break;
             case 's':
-                filaCampesino++;
+                if (mundo[filaCampesino + 1][columnaCampesino] == 0 || 5 == mundo[filaCampesino + 1][columnaCampesino]) {
+                    filaCampesino++;
+                }
                 break;
             case 'a':
-                columnaCampesino--;
+                if (mundo[filaCampesino][columnaCampesino - 1] == 0 || 5 == mundo[filaCampesino][columnaCampesino - 1]) {
+                    columnaCampesino--;
+                }
                 break;
             case 'd':
-                columnaCampesino++;
+                if (mundo[filaCampesino][columnaCampesino + 1] == 0 || 5 == mundo[filaCampesino][columnaCampesino + 1]) {
+                    columnaCampesino++;
+                }
                 break;
             case 'q':
                 System.exit(0);
         }
+        limpiarPantalla();
+          
+        for( int i = 0; i < mundo.length; i++ ){
+
+            for( int j = 0; j < mundo[i].length; j++ ){
+                if( i == filaCampesino && j == columnaCampesino ){
+                    System.out.print(mosaicos[6]);
+                }else{
+
+                System.out.print(mosaicos[mundo[i][j]]);
+                }
+
+            }
+            System.out.println();
+        }
+        
+        } while (true);
+
 
 
         
