@@ -1,6 +1,9 @@
 
+import java.util.Scanner;
+
 public class ExamenGallinas {
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
         int[][] mundo = {
                 { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
@@ -19,7 +22,7 @@ public class ExamenGallinas {
                 { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
         };
 
-        String[] mosaicos = { " . ", "[#]", "^Y^", "~~~", "(U)" };
+        String[] mosaicos = { " . ", "[#]", "^Y^", "~~~", "(U)", "G", "_0_" };
 
         int filaCampesino = 7;
         int columnaCampesino = 11;
@@ -34,6 +37,28 @@ public class ExamenGallinas {
             }
             System.out.println();
         }
+        System.out.println("Pulsa w,a,s,d para mover al campesino, pulsa q para salir");
+        char tecla = sc.next().charAt(0);
+        switch(tecla){
+            case 'w':
+                filaCampesino--;
+                break;
+            case 's':
+                filaCampesino++;
+                break;
+            case 'a':
+                columnaCampesino--;
+                break;
+            case 'd':
+                columnaCampesino++;
+                break;
+            case 'q':
+                System.exit(0);
+        }
+
+
+        
+
 
     }
 
