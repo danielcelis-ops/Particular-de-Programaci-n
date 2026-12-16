@@ -28,6 +28,7 @@ public class ExamenGallinas {
         int columnaCampesino = 11;
 
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
+        int contadorGallinas = 0;
 
         for (int i = 0; i < gallinas.length; i ++) {
             mundo[gallinas[i][0]][gallinas[i][1]] = 5;
@@ -50,29 +51,39 @@ public class ExamenGallinas {
         System.out.println("Pulsa w,a,s,d para mover al campesino, pulsa q para salir");
         char tecla = sc.next().charAt(0);
         switch (tecla) {
-            case 'w':
+            case 'w':case 'W':
                 if (mundo[filaCampesino - 1][columnaCampesino] == 0 || 5 == mundo[filaCampesino - 1][columnaCampesino]) {
                     filaCampesino--;
+                    
                 }
                 break;
-            case 's':
+            case 's':case 'S':
                 if (mundo[filaCampesino + 1][columnaCampesino] == 0 || 5 == mundo[filaCampesino + 1][columnaCampesino]) {
                     filaCampesino++;
                 }
                 break;
-            case 'a':
+            case 'a':case 'A':
                 if (mundo[filaCampesino][columnaCampesino - 1] == 0 || 5 == mundo[filaCampesino][columnaCampesino - 1]) {
                     columnaCampesino--;
                 }
                 break;
-            case 'd':
+            case 'd':case 'D':
                 if (mundo[filaCampesino][columnaCampesino + 1] == 0 || 5 == mundo[filaCampesino][columnaCampesino + 1]) {
                     columnaCampesino++;
                 }
                 break;
-            case 'q':
+            case 'q':case 'Q':
                 System.exit(0);
         }
+
+        for ( int i = 0; i < gallinas.length; i++ ) {
+            if (gallinas[i][0] == filaCampesino && gallinas[i][1] == columnaCampesino) {
+                contadorGallinas++;
+                gallinas[i][0] = -1;
+                gallinas[i][1] = -1;
+            }
+        }
+
         limpiarPantalla();
           
         for( int i = 0; i < mundo.length; i++ ){
@@ -88,6 +99,7 @@ public class ExamenGallinas {
             }
             System.out.println();
         }
+        System.out.println("Gallinas recogidas: " + contadorGallinas);
         
         } while (true);
 
