@@ -48,6 +48,43 @@ public class ExamenGallinas {
             System.out.println();
         }
         do {
+            for (int i = 0; i < gallinas.length; i++) {
+                if (gallinas[i][0] != -1 && gallinas[i][1] != -1) {
+                    int numero = (int) (Math.random() * 4);
+                switch (numero) {
+                    case 0:  // arriba
+                        if (mundo[gallinas[i][0] - 1][gallinas[i][1]] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][0]--;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }
+                        break;
+                    case 1:  // abajo
+                        if (mundo[gallinas[i][0] + 1][gallinas[i][1]] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][0]++;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }
+                        break;
+                    case 2:  // izquierda
+                        if (mundo[gallinas[i][0]][gallinas[i][1] - 1] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][1]--;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }
+                        break;
+                    case 3:  // derecha
+                        if (mundo[gallinas[i][0]][gallinas[i][1] + 1] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][1]++;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }
+                        break;  
+                }
+                
+            }
+        }
+        
         System.out.println("Pulsa w,a,s,d para mover al campesino, pulsa q para salir");
         char tecla = sc.next().charAt(0);
         switch (tecla) {
@@ -81,8 +118,17 @@ public class ExamenGallinas {
                 contadorGallinas++;
                 gallinas[i][0] = -1;
                 gallinas[i][1] = -1;
+                mundo[filaCampesino][columnaCampesino] = 0;
             }
         }
+        
+        
+        
+
+        
+        
+
+       
 
         limpiarPantalla();
           
