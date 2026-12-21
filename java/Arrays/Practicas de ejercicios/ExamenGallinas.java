@@ -27,7 +27,8 @@ public class ExamenGallinas {
         int filaCampesino = 7;
         int columnaCampesino = 11;
 
-        int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
+       // int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
+       int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 12, 20 } };
         int contadorGallinas = 0;
 
         for (int i = 0; i < gallinas.length; i ++) {
@@ -57,12 +58,21 @@ public class ExamenGallinas {
                             mundo[gallinas[i][0]][gallinas[i][1]] = 0;
                             gallinas[i][0]--;
                             mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }else if (mundo[gallinas[i][0] - 1][gallinas[i][1]] == 4
+                         && mundo[gallinas[i][0] - 2][gallinas[i][1]] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][0]-=2;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
                         }
                         break;
                     case 1:  // abajo
                         if (mundo[gallinas[i][0] + 1][gallinas[i][1]] == 0) {
                             mundo[gallinas[i][0]][gallinas[i][1]] = 0;
                             gallinas[i][0]++;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }else if (mundo[gallinas[i][0] + 1][gallinas[i][1]] == 4 && mundo[gallinas[i][0] + 2][gallinas[i][1]] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][0]+=2;
                             mundo[gallinas[i][0]][gallinas[i][1]] = 5;
                         }
                         break;
@@ -71,12 +81,20 @@ public class ExamenGallinas {
                             mundo[gallinas[i][0]][gallinas[i][1]] = 0;
                             gallinas[i][1]--;
                             mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }else if (mundo[gallinas[i][0]][gallinas[i][1] - 1] == 4 && mundo[gallinas[i][0]][gallinas[i][1] - 2] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][1]-=2;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
                         }
                         break;
                     case 3:  // derecha
                         if (mundo[gallinas[i][0]][gallinas[i][1] + 1] == 0) {
                             mundo[gallinas[i][0]][gallinas[i][1]] = 0;
                             gallinas[i][1]++;
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 5;
+                        }else if (mundo[gallinas[i][0]][gallinas[i][1] + 1] == 4 && mundo[gallinas[i][0]][gallinas[i][1] + 2] == 0) {
+                            mundo[gallinas[i][0]][gallinas[i][1]] = 0;
+                            gallinas[i][1]+=2;
                             mundo[gallinas[i][0]][gallinas[i][1]] = 5;
                         }
                         break;  
