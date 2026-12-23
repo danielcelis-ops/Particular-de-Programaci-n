@@ -1,3 +1,4 @@
+import java.util.Scanner;
 
 public class ExamenChinchetas {
     public static void main(String[] args) {
@@ -45,15 +46,65 @@ public class ExamenChinchetas {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
         };
 
-        String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
+        String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = ","<0>","   " };
+        Scanner scanner = new Scanner(System.in);
 
         int filaCursor = 20;
         int columnaCursor = 40;
 
-        int altoVista = 11;
-        int anchoVista = 11;
+        int altoVista = 5;
+        int anchoVista = 5;
 
-    } 
+        int filaInicio = (int) (Math.random() * filaCursor);
+        int columnaInicio = (int) (Math.random() * columnaCursor);
+
+        
+        
+
+        for (int i = 0; i < filaCursor; i++) {
+            for (int j = 0; j < columnaCursor; j++) {
+                if (filaInicio == i && columnaInicio == j) {
+                    System.out.print(mosaicos[6]);
+                } else {
+                    if (i >= filaInicio - anchoVista && i <= filaInicio + altoVista && j >= columnaInicio - anchoVista && j <= columnaInicio + anchoVista) {
+                    System.out.print(mosaicos[mundo[i][j]]);
+                    }else {
+                        System.out.print(mosaicos[7]);
+                    }
+                }
+            }
+            System.out.println();
+        }
+
+        System.out.println("presione w,a,s,d para mover el cursor.");
+        char tecla = scanner.next().charAt(0);
+        switch (tecla) {
+            case 'w': 
+                if (filaCursor > 0) {
+                    filaCursor--;
+                }
+                break;
+            case 's':
+                if (filaCursor < mundo.length - 1) {
+                    filaCursor++;
+                }
+                break;
+            case 'a':
+                if (columnaCursor > 0) {
+                    columnaCursor--;
+                }
+                break;
+            case 'd':
+                if (columnaCursor < mundo[0].length - 1) {
+                    columnaCursor++;
+                }
+                break;
+        }
+        
+        
+
+        limpiarPantalla();
+    }
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");

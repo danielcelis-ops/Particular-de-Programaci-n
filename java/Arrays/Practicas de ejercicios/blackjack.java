@@ -67,9 +67,10 @@ public class blackjack {
 
     static int repartirManoInicial(String nombre) {
         int puntos;
-        do {
+    //    do {
             puntos = entregarCarta() + entregarCarta();
-        } while (puntos > 21);
+   //
+   //     } while (puntos > 21);
 
         System.out.println("Mano inicial del " + nombre + ": " + puntos);
         return puntos;
